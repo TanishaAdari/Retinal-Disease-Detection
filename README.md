@@ -1,98 +1,205 @@
-# Retinal Disease Analysis Web Application
+# Retinal Disease Detection System
 
-A professional web application for automated retinal disease detection using deep learning.
+An AI-powered web application that analyzes retinal fundus images and identifies common retinal conditions using deep learning.
 
-## Features
+## About the Project
 
-- **Retinal Image Validation**: Automatically validates if uploaded images are retinal fundus images
-- **Disease Prediction**: Detects 4 conditions - AMD, Diabetic Retinopathy, Glaucoma, and Normal
-- **PDF Reports**: Generates professional medical reports with predictions and recommendations
-- **Educational Content**: Comprehensive information about retinal diseases
-- **User-Friendly Interface**: Clean, professional, and responsive design
+The Retinal Disease Detection System is designed to help users analyze retinal images through an easy-to-use web interface.
 
-## Setup Instructions
+The application uses two deep learning models to perform image validation and disease classification:
 
-### 1. Install Dependencies
+1. **Retinal Image Validation:** Checks whether the uploaded image is a retinal fundus image.
+2. **Retinal Disease Classification:** Analyzes valid retinal images and classifies them into one of four categories.
 
-```bash
-# Navigate to project directory
-cd MajorProject2
+The goal of this project is to demonstrate how artificial intelligence and deep learning can be applied to retinal image analysis.
 
-# Activate virtual environment
-.\training_v2\venv\Scripts\activate
+## Diseases Detected
 
-# Install backend dependencies
-pip install -r requirements.txt
-```
+The system classifies retinal images into the following four categories:
 
-### 2. Verify Models
+| Category | Description |
+|---|---|
+| Normal | Retinal image without the target disease conditions |
+| Diabetic Retinopathy (DR) | Retinal condition associated with diabetes |
+| Glaucoma | Eye condition that can damage the optic nerve |
+| Age-related Macular Degeneration (AMD) | Condition affecting the macula, responsible for central vision |
 
-Ensure the following models exist in `training_v2/models/`:
-- `retinal_classifier.h5` - For image validation
-- `disease_detector_best.h5` - For disease prediction
+## How Does It Work?
 
-### 3. Run the Application
+The application follows a simple workflow:
 
-```bash
-# Start the Flask server
-python app.py
-```
+1. The user opens the web application.
+2. The user enters the required patient details.
+3. A retinal fundus image is uploaded.
+4. The image validation model checks whether the uploaded image is a retinal image.
+5. If the image passes validation, the disease detection model analyzes it.
+6. The application displays the predicted category.
+7. A PDF report can be generated with the prediction and relevant information.
 
-The application will be available at: `http://localhost:5000`
+## Key Features
+
+- **Retinal Image Validation:** Identifies whether the uploaded image is a retinal fundus image.
+- **Multi-Class Disease Detection:** Classifies images into AMD, Diabetic Retinopathy, Glaucoma, and Normal.
+- **AI-Based Analysis:** Uses deep learning models for image classification.
+- **PDF Report Generation:** Creates downloadable reports containing analysis results.
+- **Disease Information:** Provides educational information about the supported retinal conditions.
+- **Responsive Web Interface:** Provides a user-friendly interface for uploading and analyzing images.
+
+## Technologies Used
+
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript
+
+**Backend**
+- Python
+- Flask
+- REST APIs
+
+**Machine Learning and Image Processing**
+- TensorFlow
+- Keras
+- EfficientNet
+- OpenCV
+- NumPy
+
+**Other Tools**
+- ReportLab for PDF generation
+- Git and GitHub for version control
 
 ## Project Structure
 
-```
-MajorProject2/
-├── app.py                      # Flask backend API
-├── requirements.txt            # Python dependencies
+```text
+Retinal-Disease-Detection/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
 ├── config/
-│   └── app_config.py          # Application configuration
-├── utils/
-│   ├── image_validator.py     # Retinal image validation
-│   ├── disease_predictor.py   # Disease prediction
-│   └── pdf_generator.py       # PDF report generation
+│   └── app_config.py
+│
 ├── data/
-│   └── disease_info.json      # Disease information database
-├── frontend/                  # Web interface (HTML/CSS/JS)
-├── uploads/                   # Temporary image uploads
-├── reports/                   # Generated PDF reports
-└── training_v2/              # Training code and models
+│   └── disease_info.json
+│
+├── frontend/
+│   ├── index.html
+│   ├── analysis.html
+│   ├── css/
+│   │   ├── styles.css
+│   │   └── analysis.css
+│   └── js/
+│       └── analysis.js
+│
+├── utils/
+│   ├── image_validator.py
+│   ├── disease_predictor.py
+│   └── pdf_generator.py
+│
+└── training_v2/
+    ├── models/
+    │   ├── retinal_classifier.keras
+    │   └── disease_detector_best.keras
+    │
+    ├── train_retinal_classifier.py
+    ├── train_disease_detector_v2.py
+    └── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/TanishaAdari/Retinal-Disease-Detection.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd Retinal-Disease-Detection
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the Virtual Environment
+
+For Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Verify the Model Files
+
+Make sure the following trained model files are available:
+
+```text
+training_v2/models/retinal_classifier.keras
+training_v2/models/disease_detector_best.keras
+```
+
+These models are required for image validation and disease prediction.
+
+### 7. Run the Application
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```text
+http://localhost:5000
 ```
 
 ## API Endpoints
 
-- `GET /` - Main landing page
-- `GET /analysis` - Analysis workflow page
-- `POST /api/validate-image` - Validate retinal image
-- `POST /api/predict` - Predict disease
-- `POST /api/generate-report` - Generate PDF report
-- `GET /api/disease-info/<disease>` - Get disease information
-- `GET /api/all-diseases` - Get all disease information
-
-## Usage
-
-1. Open `http://localhost:5000` in your browser
-2. Click "Start Analysis"
-3. Enter patient name and age
-4. Upload a retinal fundus image
-5. Wait for validation and analysis
-6. View results and download PDF report
-
-## Supported Diseases
-
-- **AMD** (Age-related Macular Degeneration)
-- **Diabetic Retinopathy**
-- **Glaucoma**
-- **Normal** (Healthy retina)
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Opens the home page |
+| GET | `/analysis` | Opens the image analysis page |
+| POST | `/api/validate-image` | Validates the uploaded retinal image |
+| POST | `/api/predict` | Predicts the retinal disease category |
+| POST | `/api/generate-report` | Generates a PDF report |
+| GET | `/api/disease-info/<disease>` | Retrieves information about a disease |
+| GET | `/api/all-diseases` | Retrieves information about all supported conditions |
 
 ## Important Notes
 
-- This is a screening tool, not a diagnostic tool
-- Always consult with a qualified ophthalmologist
-- Maximum file size: 16MB
-- Supported formats: PNG, JPG, JPEG
+- This project is developed for educational and research purposes.
+- The predictions are intended for screening and informational purposes only.
+- The application is not a replacement for professional medical diagnosis.
+- Users should consult a qualified ophthalmologist for medical evaluation.
+- The trained model files must be available in the specified directory before running the application.
+
+## Future Improvements
+
+- Improve model performance using larger and more diverse datasets.
+- Add support for additional retinal conditions.
+- Enhance prediction visualization and reporting.
+- Explore deployment for wider accessibility.
+
+## Author
+
+**Tanisha Adari**
+
+B.Tech - Computer Science and Engineering (2026)
+
+GitHub: [TanishaAdari](https://github.com/TanishaAdari)
 
 ## License
 
-For educational and research purposes only.
+This project is intended for educational and research purposes.
