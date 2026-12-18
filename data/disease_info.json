@@ -1,0 +1,150 @@
+{
+    "AMD": {
+        "name": "Age-related Macular Degeneration",
+        "description": "Age-related Macular Degeneration (AMD) is a progressive eye condition that affects the macula, the central part of the retina responsible for sharp, detailed vision. It is one of the leading causes of vision loss in people over 50.",
+        "causes": [
+            "Advanced age (50+ years)",
+            "Genetic predisposition and family history",
+            "Smoking and tobacco use",
+            "High blood pressure and cardiovascular disease",
+            "Obesity and poor diet",
+            "Prolonged UV light exposure"
+        ],
+        "symptoms": [
+            "Blurred or reduced central vision",
+            "Difficulty recognizing faces",
+            "Straight lines appearing wavy or distorted",
+            "Dark or empty areas in central vision",
+            "Difficulty reading or doing close-up work",
+            "Need for brighter light when reading"
+        ],
+        "precautions": [
+            "Schedule regular comprehensive eye examinations",
+            "Quit smoking and avoid secondhand smoke",
+            "Maintain a healthy diet rich in leafy greens and fish",
+            "Exercise regularly to maintain healthy blood pressure",
+            "Wear UV-protective sunglasses outdoors",
+            "Monitor your vision daily with an Amsler grid",
+            "Manage other health conditions (diabetes, hypertension)"
+        ],
+        "treatment": [
+            "Anti-VEGF injections to slow vision loss",
+            "Photodynamic therapy for certain types",
+            "Laser therapy to destroy abnormal blood vessels",
+            "Vitamin supplements (AREDS2 formula)",
+            "Low vision aids and rehabilitation",
+            "Regular monitoring by ophthalmologist"
+        ],
+        "severity": "moderate-to-severe"
+    },
+    "Diabetic_Retinopathy": {
+        "name": "Diabetic Retinopathy",
+        "description": "Diabetic Retinopathy is a diabetes complication that affects the blood vessels in the retina. High blood sugar levels damage the tiny blood vessels, causing them to leak fluid or bleed, which can lead to vision loss if left untreated.",
+        "causes": [
+            "Prolonged high blood sugar levels",
+            "Long duration of diabetes (Type 1 or Type 2)",
+            "Poor blood sugar control",
+            "High blood pressure (hypertension)",
+            "High cholesterol levels",
+            "Pregnancy (gestational diabetes)",
+            "Smoking"
+        ],
+        "symptoms": [
+            "Floaters or dark spots in vision",
+            "Blurred or fluctuating vision",
+            "Difficulty seeing at night",
+            "Dark or empty areas in vision",
+            "Vision loss (in advanced stages)",
+            "Colors appearing faded or washed out"
+        ],
+        "precautions": [
+            "Maintain strict blood sugar control (HbA1c < 7%)",
+            "Monitor blood sugar levels regularly",
+            "Control blood pressure and cholesterol",
+            "Schedule annual dilated eye exams",
+            "Take diabetes medications as prescribed",
+            "Follow a diabetic-friendly diet",
+            "Exercise regularly",
+            "Quit smoking immediately"
+        ],
+        "treatment": [
+            "Laser photocoagulation to seal leaking vessels",
+            "Anti-VEGF injections to reduce swelling",
+            "Vitrectomy surgery for severe cases",
+            "Steroid injections to reduce inflammation",
+            "Improved diabetes management",
+            "Blood pressure and cholesterol control"
+        ],
+        "severity": "moderate-to-severe"
+    },
+    "Glaucoma": {
+        "name": "Glaucoma",
+        "description": "Glaucoma is a group of eye conditions that damage the optic nerve, often due to abnormally high pressure in the eye. It is one of the leading causes of blindness and can occur at any age but is more common in older adults.",
+        "causes": [
+            "Elevated intraocular pressure (IOP)",
+            "Age (risk increases after 60)",
+            "Family history of glaucoma",
+            "Thin corneas",
+            "Extreme nearsightedness or farsightedness",
+            "Eye injury or surgery",
+            "Long-term corticosteroid use",
+            "Certain medical conditions (diabetes, heart disease)"
+        ],
+        "symptoms": [
+            "Gradual loss of peripheral (side) vision",
+            "Tunnel vision in advanced stages",
+            "Severe eye pain (acute angle-closure glaucoma)",
+            "Headache and nausea",
+            "Blurred vision",
+            "Halos around lights",
+            "Eye redness"
+        ],
+        "precautions": [
+            "Get regular comprehensive eye exams (every 1-2 years after age 40)",
+            "Know your family eye health history",
+            "Exercise regularly to reduce eye pressure",
+            "Protect eyes from injury (wear safety glasses)",
+            "Take prescribed eye drops consistently",
+            "Limit caffeine intake",
+            "Sleep with head elevated",
+            "Avoid activities that increase eye pressure"
+        ],
+        "treatment": [
+            "Prescription eye drops to lower eye pressure",
+            "Oral medications if eye drops are insufficient",
+            "Laser trabeculoplasty to improve fluid drainage",
+            "Conventional surgery (trabeculectomy)",
+            "Minimally invasive glaucoma surgery (MIGS)",
+            "Drainage implants for severe cases",
+            "Lifelong monitoring and treatment"
+        ],
+        "severity": "moderate-to-severe"
+    },
+    "Normal": {
+        "name": "Healthy Retina",
+        "description": "Your retinal scan shows a healthy retina with no signs of disease. The blood vessels, optic nerve, and macula appear normal. Continue maintaining good eye health practices to preserve your vision.",
+        "causes": [],
+        "symptoms": [],
+        "precautions": [
+            "Schedule regular eye exams (every 1-2 years)",
+            "Maintain a balanced diet rich in vitamins A, C, and E",
+            "Eat foods high in omega-3 fatty acids",
+            "Wear UV-protective sunglasses outdoors",
+            "Take regular breaks from screens (20-20-20 rule)",
+            "Don't smoke or quit if you do",
+            "Exercise regularly for overall health",
+            "Manage chronic conditions (diabetes, hypertension)",
+            "Stay hydrated",
+            "Get adequate sleep"
+        ],
+        "treatment": [],
+        "severity": "none",
+        "recommendations": [
+            "Continue your current healthy lifestyle",
+            "Monitor any changes in vision",
+            "Maintain regular check-ups with your eye doctor",
+            "Protect your eyes from injury and UV exposure",
+            "Stay informed about eye health"
+        ]
+    }
+}

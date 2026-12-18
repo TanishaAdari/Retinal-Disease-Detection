@@ -1,0 +1,43 @@
+
+# Python virtual environments
+venv/
+.venv/
+training_v2/venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Dataset files
+training_v2/datasets/
+
+# Generated reports
+reports/
+
+# Uploaded files
+uploads/*
+
+# Environment variables
+.env
+
+# Editor settings
+.vscode/
+
+# Training logs and generated evaluation files
+training_v2/logs/
+training_v2/evaluation_results/
+
+# Experimental and backup models
+training_v2/models/*.h5
+training_v2/models/*.bak
+training_v2/models/disease_detector_corrected.keras
+training_v2/models/disease_detector_dr_boost.keras
+training_v2/models/disease_detector_fast.keras
+training_v2/models/disease_detector_final.keras
+training_v2/models/disease_detector_stable.keras
+
+# Keep only the two models required by the application
+!training_v2/models/retinal_classifier.keras
+!training_v2/models/disease_detector_best.keras
+
+dummy.keras

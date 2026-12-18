@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retinal Analysis - RetinalAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/analysis.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">👁️</div>
+                <span>RetinalAI</span>
+            </div>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/#diseases">Diseases</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 2rem; padding-bottom: 3rem;">
+        <h1 class="text-center mb-lg">Retinal Disease Analysis</h1>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step active" id="step-indicator-1">
+                <div class="step-number">1</div>
+                <div class="step-label">Patient Info</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-indicator-2">
+                <div class="step-number">2</div>
+                <div class="step-label">Upload Image</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-indicator-3">
+                <div class="step-number">3</div>
+                <div class="step-label">Analysis</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-indicator-4">
+                <div class="step-number">4</div>
+                <div class="step-label">Results</div>
+            </div>
+        </div>
+
+        <!-- Alert Container -->
+        <div id="alert-container"></div>
+
+        <!-- Step 1: Patient Information -->
+        <div class="analysis-card" id="step-1">
+            <h2>Step 1: Patient Information</h2>
+            <p class="text-gray mb-md">Please provide your basic information for the analysis report</p>
+
+            <form id="patient-form">
+                <div class="form-group">
+                    <label for="patient-name">Full Name *</label>
+                    <input type="text" id="patient-name" name="name" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="patient-age">Age *</label>
+                    <input type="number" id="patient-age" name="age" required min="1" max="120"
+                        placeholder="Enter your age">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Next: Upload Image →
+                </button>
+            </form>
+        </div>
+
+        <!-- Step 2: Image Upload -->
+        <div class="analysis-card hidden" id="step-2">
+            <h2>Step 2: Upload Retinal Image</h2>
+            <p class="text-gray mb-md">Upload a clear retinal fundus image for analysis</p>
+
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="image-input" accept="image/png,image/jpeg,image/jpg" hidden>
+                <div class="upload-content">
+                    <div class="upload-icon">📸</div>
+                    <p class="upload-text">Drag and drop your retinal image here</p>
+                    <p class="upload-subtext">or</p>
+                    <button type="button" class="btn btn-secondary" id="browse-btn">
+                        Browse Files
+                    </button>
+                    <p class="upload-hint">Supported formats: PNG, JPG, JPEG (Max 16MB)</p>
+                </div>
+            </div>
+
+            <div class="image-preview hidden" id="image-preview">
+                <img id="preview-img" src="" alt="Preview">
+                <button type="button" class="btn btn-secondary mt-md" id="change-image-btn">
+                    Change Image
+                </button>
+            </div>
+
+            <div class="mt-lg">
+                <button type="button" class="btn btn-secondary" id="back-to-step1">
+                    ← Back
+                </button>
+                <button type="button" class="btn btn-primary" id="validate-btn" disabled>
+                    Validate & Analyze →
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Analysis in Progress -->
+        <div class="analysis-card hidden" id="step-3">
+            <h2>Step 3: Analyzing Your Retinal Image</h2>
+            <div class="analysis-progress">
+                <div class="spinner"></div>
+                <p class="mt-md" id="progress-text">Validating image...</p>
+                <div class="progress-bar mt-md">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Results -->
+        <div class="analysis-card hidden" id="step-4">
+            <h2>Analysis Results</h2>
+
+            <div class="results-container">
+                <!-- Patient Info Summary -->
+                <div class="result-section">
+                    <h3>Patient Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Name:</span>
+                            <span class="info-value" id="result-name"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Age:</span>
+                            <span class="info-value" id="result-age"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Analysis Date:</span>
+                            <span class="info-value" id="result-date"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retinal Image -->
+                <div class="result-section">
+                    <h3>Retinal Image</h3>
+                    <img id="result-image" src="" alt="Retinal Image" class="result-retinal-image">
+                </div>
+
+                <!-- Prediction Results -->
+                <div class="result-section">
+                    <h3>Diagnosis</h3>
+                    <div class="diagnosis-card" id="diagnosis-card">
+                        <div class="diagnosis-header">
+                            <h4 id="diagnosis-name"></h4>
+                            <span class="confidence-badge" id="confidence-badge"></span>
+                        </div>
+                        <p id="diagnosis-description"></p>
+                    </div>
+
+                    <h4 class="mt-md">Detailed Predictions</h4>
+                    <div id="all-predictions"></div>
+                </div>
+
+                <!-- Disease Information -->
+                <div class="result-section" id="disease-info-section">
+                    <h3>Disease Information & Recommendations</h3>
+                    <div id="disease-info-content"></div>
+                </div>
+
+                <!-- Actions -->
+                <div class="result-actions">
+                    <button type="button" class="btn btn-primary btn-large" id="download-pdf-btn">
+                        📄 Download PDF Report
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="new-analysis-btn">
+                        🔄 New Analysis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 RetinalAI - AI-Powered Retinal Disease Detection</p>
+        </div>
+    </footer>
+
+    <script src="js/analysis.js"></script>
+</body>
+
+</html>
